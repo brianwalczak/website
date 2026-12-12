@@ -2,6 +2,15 @@ export const LOCAL_TIMEZONE = { label: "Central Time (McKinney, TX, USA)", value
 export const POSTS_PER_PAGE = 12;
 export const MAX_PRINTER_CHARS = 65;
 
+// size options for images in blog posts (the width is relative to the post on larger screens)
+export const IMAGE_SIZES = {
+	original: { label: "Original", className: "" },
+	small: { label: "Small (1/3 width)", className: "w-1/2 sm:w-1/3" },
+	medium: { label: "Medium (1/2 width)", className: "w-full sm:w-1/2" },
+	large: { label: "Large (3/4 width)", className: "w-full sm:w-3/4" },
+	full: { label: "Full width", className: "w-full" },
+};
+
 export const PROJECTS_CACHE_SECONDS = 300;
 export const BLOG_POSTS_CACHE_SECONDS = 300;
 export const BLOG_POST_CACHE_SECONDS = 300;

@@ -85,6 +85,10 @@ article.post .rich-content .upload picture {
 	@apply block;
 }
 
+article.post .rich-content .upload[class*="w-"] img {
+	@apply w-full;
+}
+
 article.post .rich-content a {
 	@apply text-link decoration-2 underline underline-offset-4 transition-colors hover:text-link-hover;
 }

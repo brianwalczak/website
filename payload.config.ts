@@ -1,7 +1,8 @@
 import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob";
 import { nodemailerAdapter } from "@payloadcms/email-nodemailer";
 import { sqliteAdapter } from "@payloadcms/db-sqlite";
-import { lexicalEditor, LinkFeature, BlocksFeature, CodeBlock } from "@payloadcms/richtext-lexical";
+import { lexicalEditor, LinkFeature, BlocksFeature, CodeBlock, UploadFeature } from "@payloadcms/richtext-lexical";
+import { IMAGE_SIZES } from "@/lib/constants";
 import { defaultLanguages } from "@/lib/codeLanguages";
 import path from "path";
 import { buildConfig } from "payload";
@@ -28,8 +29,23 @@ export default buildConfig({
 	collections: [Users, Posts, Media, Projects],
 	editor: lexicalEditor({
 		features: ({ defaultFeatures }) => [
-			...defaultFeatures.filter((feature) => feature.key !== "link"),
+			...defaultFeatures.filter((feature) => feature.key !== "link" && feature.key !== "upload"),
 			LinkFeature({ disableAutoLinks: true }),
+			UploadFeature({
+				collections: {
+					media: {
+						fields: [
+							{
+								label: "Size",
+								name: "size",
+								type: "select",
+								defaultValue: "original",
+								options: Object.entries(IMAGE_SIZES).map(([value, { label }]) => ({ label, value })),
+							},
+						],
+					},
+				},
+			}),
 			BlocksFeature({
 				blocks: [CodeBlock({ languages: defaultLanguages, defaultLanguage: "plaintext" })],
 			}),
