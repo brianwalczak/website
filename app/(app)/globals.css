@@ -76,6 +76,15 @@ article.post .rich-content p {
 	@apply mb-5 text-lg font-medium;
 }
 
+/* uploads from the editor, wrapping an <img> (or a <picture> when the upload has sizes) */
+article.post .rich-content .upload {
+	@apply my-6;
+}
+
+article.post .rich-content .upload picture {
+	@apply block;
+}
+
 article.post .rich-content a {
 	@apply text-link decoration-2 underline underline-offset-4 transition-colors hover:text-link-hover;
 }
