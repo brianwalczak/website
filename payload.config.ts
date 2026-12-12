@@ -4,6 +4,7 @@ import { sqliteAdapter } from "@payloadcms/db-sqlite";
 import { lexicalEditor, LinkFeature, BlocksFeature, CodeBlock, UploadFeature } from "@payloadcms/richtext-lexical";
 import { IMAGE_SIZES } from "@/lib/constants";
 import { defaultLanguages } from "@/lib/codeLanguages";
+import { GalleryBlock } from "./blocks/Gallery";
 import path from "path";
 import { buildConfig } from "payload";
 import { fileURLToPath } from "url";
@@ -47,7 +48,7 @@ export default buildConfig({
 				},
 			}),
 			BlocksFeature({
-				blocks: [CodeBlock({ languages: defaultLanguages, defaultLanguage: "plaintext" })],
+				blocks: [CodeBlock({ languages: defaultLanguages, defaultLanguage: "plaintext" }), GalleryBlock],
 			}),
 		],
 	}),

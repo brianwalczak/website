@@ -1,7 +1,9 @@
 import { UploadJSXConverter, type JSXConverterArgs, type JSXConvertersFunction } from "@payloadcms/richtext-lexical/react";
 import type { SerializedUploadNode } from "@payloadcms/richtext-lexical";
 import { IMAGE_SIZES } from "@/lib/constants";
+import type { Media } from "@/payload-types";
 import CodeBlock from "./blocks/CodeBlock";
+import Gallery from "./blocks/Gallery";
 
 type CodeBlockNode = {
 	type: "block";
@@ -9,6 +11,15 @@ type CodeBlockNode = {
 		blockType: "Code";
 		code: string;
 		language?: string | null;
+	};
+};
+
+type GalleryBlockNode = {
+	type: "block";
+	fields: {
+		blockType: "Gallery";
+		images?: (number | Media)[] | null;
+		size?: string | null;
 	};
 };
 
@@ -24,5 +35,12 @@ export const richTextConverters: JSXConvertersFunction = ({ defaultConverters })
 	},
 	blocks: {
 		Code: ({ node }: JSXConverterArgs<CodeBlockNode>) => <CodeBlock code={node.fields.code} language={node.fields.language} />,
+		Gallery: ({ node }: JSXConverterArgs<GalleryBlockNode>) => {
+			// skip images that weren't loaded (e.g. deleted from the media library)
+			const images = (node.fields.images ?? []).filter((image): image is Media => typeof image === "object" && !!image?.url);
+			const className = IMAGE_SIZES[node.fields.size as keyof typeof IMAGE_SIZES]?.className || "";
+
+			return images.length > 0 ? <Gallery images={images} className={className} /> : null;
+		},
 	},
 });
