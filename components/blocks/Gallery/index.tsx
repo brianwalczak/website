@@ -54,7 +54,7 @@ export default function Gallery({ images, className = "" }: { images: Media[]; c
 					{images.map((image, i) => (
 						<div key={image.id} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${images.length}`} className="flex aspect-video w-full shrink-0 snap-center items-center justify-center">
 							{/* eslint-disable-next-line @next/next/no-img-element -- matches how Payload renders other post images */}
-							<img src={image.url ?? ""} alt={image.alt} width={image.width ?? undefined} height={image.height ?? undefined} loading={i === 0 ? "eager" : "lazy"} className="max-h-full max-w-full object-contain" />
+							<img src={image.url ?? ""} alt={image.alt ?? ""} width={image.width ?? undefined} height={image.height ?? undefined} loading={i === 0 ? "eager" : "lazy"} className="max-h-full max-w-full object-contain" />
 						</div>
 					))}
 				</div>
