@@ -1,5 +1,6 @@
 import type { Block } from "payload";
-import { IMAGE_SIZES } from "@/lib/constants";
+import { GALLERY_ASPECT_RATIOS, IMAGE_SIZES } from "@/lib/constants";
+import { parseAspectRatio } from "@/lib/utils";
 
 // a group of images that readers can click (or swipe) through on a blog post
 export const GalleryBlock: Block = {
@@ -19,14 +20,39 @@ export const GalleryBlock: Block = {
 			minRows: 2,
 		},
 		{
-			label: "Size",
-			name: "size",
-			type: "select",
-			defaultValue: "full",
-			// "original" only makes sense for a single image, a gallery is always a fixed frame
-			options: Object.entries(IMAGE_SIZES)
-				.filter(([value]) => value !== "original")
-				.map(([value, { label }]) => ({ label, value })),
+			type: "row",
+			fields: [
+				{
+					label: "Size",
+					name: "size",
+					type: "select",
+					defaultValue: "full",
+					options: Object.entries(IMAGE_SIZES)
+						.filter(([value]) => value !== "original")
+						.map(([value, { label }]) => ({ label, value })),
+				},
+				{
+					label: "Aspect Ratio",
+					name: "aspectRatio",
+					type: "select",
+					defaultValue: "auto",
+					options: Object.entries(GALLERY_ASPECT_RATIOS).map(([value, { label }]) => ({ label, value })),
+				},
+				{
+					label: "Custom Ratio",
+					name: "customAspectRatio",
+					type: "text",
+					admin: {
+						placeholder: "21:9",
+						description: "Width:height, like 21:9 or 5:4.",
+						condition: (_, siblingData) => siblingData?.aspectRatio === "custom",
+					},
+					validate: (value: string | null | undefined, { siblingData }: { siblingData: Record<string, unknown> }) => {
+						if (siblingData?.aspectRatio !== "custom") return true;
+						return parseAspectRatio(value) ? true : "Enter a ratio like 21:9.";
+					},
+				},
+			],
 		},
 	],
 };

@@ -1,6 +1,7 @@
 import { UploadJSXConverter, type JSXConverterArgs, type JSXConvertersFunction } from "@payloadcms/richtext-lexical/react";
 import type { SerializedUploadNode } from "@payloadcms/richtext-lexical";
 import { IMAGE_SIZES } from "@/lib/constants";
+import { parseAspectRatio } from "@/lib/utils";
 import type { Media } from "@/payload-types";
 import CodeBlock from "./blocks/CodeBlock";
 import Gallery from "./blocks/Gallery";
@@ -20,6 +21,8 @@ type GalleryBlockNode = {
 		blockType: "Gallery";
 		images?: (number | Media)[] | null;
 		size?: string | null;
+		aspectRatio?: string | null;
+		customAspectRatio?: string | null;
 	};
 };
 
@@ -38,9 +41,17 @@ export const richTextConverters: JSXConvertersFunction = ({ defaultConverters })
 		Gallery: ({ node }: JSXConverterArgs<GalleryBlockNode>) => {
 			// skip images that weren't loaded (e.g. deleted from the media library)
 			const images = (node.fields.images ?? []).filter((image): image is Media => typeof image === "object" && !!image?.url);
-			const className = IMAGE_SIZES[node.fields.size as keyof typeof IMAGE_SIZES]?.className || "";
+			if (images.length === 0) return null;
 
-			return images.length > 0 ? <Gallery images={images} className={className} /> : null;
+			const { size, aspectRatio, customAspectRatio } = node.fields;
+			const className = IMAGE_SIZES[size as keyof typeof IMAGE_SIZES]?.className || "";
+
+			// use custom or auto based on first img!
+			const ratio = parseAspectRatio(aspectRatio === "custom" ? customAspectRatio : aspectRatio);
+			const [first] = images;
+			const fitFirst = first.width && first.height ? `${first.width} / ${first.height}` : "16 / 9";
+
+			return <Gallery images={images} className={className} aspectRatio={ratio ?? fitFirst} />;
 		},
 	},
 });

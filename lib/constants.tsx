@@ -11,6 +11,18 @@ export const IMAGE_SIZES = {
 	full: { label: "Full width", className: "w-full" },
 };
 
+// aspect ratio options for image galleries
+export const GALLERY_ASPECT_RATIOS = {
+	auto: { label: "Auto (fit first image)" },
+	"16:9": { label: "16:9 (widescreen)" },
+	"3:2": { label: "3:2" },
+	"4:3": { label: "4:3" },
+	"1:1": { label: "1:1 (square)" },
+	"4:5": { label: "4:5 (portrait)" },
+	"9:16": { label: "9:16 (tall)" },
+	custom: { label: "Custom" },
+};
+
 export const PROJECTS_CACHE_SECONDS = 300;
 export const BLOG_POSTS_CACHE_SECONDS = 300;
 export const BLOG_POST_CACHE_SECONDS = 300;

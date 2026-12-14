@@ -6,7 +6,7 @@ import type { Media } from "@/payload-types";
 import AngleLeft from "@/components/icons/AngleLeft";
 import AngleRight from "@/components/icons/AngleRight";
 
-export default function Gallery({ images, className = "" }: { images: Media[]; className?: string }) {
+export default function Gallery({ images, className = "", aspectRatio = "16 / 9" }: { images: Media[]; className?: string; aspectRatio?: string }) {
 	const trackRef = useRef<HTMLDivElement>(null);
 	const [index, setIndex] = useState(0);
 	const targetRef = useRef(0); // where the track is headed, so quick repeated clicks don't get lost mid-scroll
@@ -52,7 +52,7 @@ export default function Gallery({ images, className = "" }: { images: Media[]; c
 			<div className="relative overflow-hidden rounded-xl border border-surface-border bg-surface">
 				<div ref={trackRef} onScroll={handleScroll} onScrollEnd={handleScrollEnd} onKeyDown={handleKeyDown} tabIndex={0} aria-label="Images, use the arrow keys to move between them" className="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-purple-400">
 					{images.map((image, i) => (
-						<div key={image.id} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${images.length}`} className="flex aspect-video w-full shrink-0 snap-center items-center justify-center">
+						<div key={image.id} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${images.length}`} style={{ aspectRatio }} className="flex w-full shrink-0 snap-center items-center justify-center">
 							{/* eslint-disable-next-line @next/next/no-img-element -- matches how Payload renders other post images */}
 							<img src={image.url ?? ""} alt={image.alt ?? ""} width={image.width ?? undefined} height={image.height ?? undefined} loading={i === 0 ? "eager" : "lazy"} className="max-h-full max-w-full object-contain" />
 						</div>
