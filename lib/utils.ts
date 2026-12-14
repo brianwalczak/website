@@ -27,12 +27,12 @@ export function calcReadTime(text: string): string {
 	return `${Math.max(1, Math.ceil(words / 238))} min read`;
 }
 
-export function parseAspectRatio(value?: string | null): string | null {
+export function parseAspectRatio(value?: string | null): number | null {
 	const match = value?.trim().match(/^(\d*\.?\d+)\s*(?:[:/x]\s*(\d*\.?\d+))?$/i);
 	if (!match) return null;
 
 	const width = Number(match[1]);
 	const height = Number(match[2] ?? 1);
 
-	return width > 0 && height > 0 ? `${width} / ${height}` : null;
+	return width > 0 && height > 0 ? width / height : null;
 }

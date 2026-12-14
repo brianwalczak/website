@@ -49,7 +49,7 @@ export const richTextConverters: JSXConvertersFunction = ({ defaultConverters })
 			// use custom or auto based on first img!
 			const ratio = parseAspectRatio(aspectRatio === "custom" ? customAspectRatio : aspectRatio);
 			const [first] = images;
-			const fitFirst = first.width && first.height ? `${first.width} / ${first.height}` : "16 / 9";
+			const fitFirst = first.width && first.height ? first.width / first.height : 16 / 9;
 
 			return <Gallery images={images} className={className} aspectRatio={ratio ?? fitFirst} />;
 		},
